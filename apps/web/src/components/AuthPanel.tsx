@@ -1,5 +1,5 @@
 import { useAuthSession } from '../hooks/useAuthSession';
-import { defaultWebOrigin, oauthRedirectTo } from '../lib/supabaseClient';
+import { defaultWebOrigin, getSupabase, oauthRedirectTo } from '../lib/supabaseClient';
 import { HomePanel } from './HomePanel';
 
 export function AuthPanel() {
@@ -35,7 +35,13 @@ export function AuthPanel() {
   }
 
   if (state.status === 'signed_in') {
-    return <HomePanel userId={state.session.user.id} onSignOut={() => void signOut()} />;
+    return (
+      <HomePanel
+        userId={state.session.user.id}
+        supabase={getSupabase()!}
+        onSignOut={() => void signOut()}
+      />
+    );
   }
 
   return (

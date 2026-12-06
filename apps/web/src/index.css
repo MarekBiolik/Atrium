@@ -146,3 +146,17 @@ h3,
 code {
   font-size: 0.85em;
 }
+
+.home-with-room {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+}
+
+.shell-bar {
+  margin-bottom: 1rem;
+}
+
+.shell-bar h1 {
+  font-family: var(--font-display);
+  margin: 0;
+}
