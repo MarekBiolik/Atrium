@@ -1,0 +1,38 @@
+{
+  "color": {
+    "light": {
+      "canvas": { "value": "#F6F7F3" },
+      "surface": { "value": "#FFFFFF" },
+      "surfaceMuted": { "value": "#EFF2EE" },
+      "text": { "value": "#26332E" },
+      "textMuted": { "value": "#5C6A63" },
+      "border": { "value": "#D9E0D8" },
+      "accent": { "value": "#84A995" },
+      "accentSecondary": { "value": "#A9C6D8" },
+      "accentTertiary": { "value": "#C9BCE5" },
+      "onAccent": { "value": "#26332E" },
+      "expense": { "value": "#9A4545" },
+      "income": { "value": "#2F6A45" },
+      "expenseSoft": { "value": "#D98282" },
+      "incomeSoft": { "value": "#73AA88" },
+      "danger": { "value": "#9A4545" }
+    },
+    "dark": {
+      "canvas": { "value": "#000000" },
+      "surface": { "value": "#0A0A0A" },
+      "surfaceMuted": { "value": "#141414" },
+      "text": { "value": "#F5F5F5" },
+      "textMuted": { "value": "#A3A3A3" },
+      "border": { "value": "#2A2A2A" },
+      "accent": { "value": "#FF6B35" },
+      "accentSecondary": { "value": "#00D4FF" },
+      "accentTertiary": { "value": "#1A1A1A" },
+      "onAccent": { "value": "#0A0A0A" },
+      "expense": { "value": "#EF4444" },
+      "income": { "value": "#22C55E" },
+      "expenseSoft": { "value": "#EF4444" },
+      "incomeSoft": { "value": "#22C55E" },
+      "danger": { "value": "#EF4444" }
+    }
+  }
+}
