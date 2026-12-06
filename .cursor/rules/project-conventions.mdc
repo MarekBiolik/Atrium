@@ -1,0 +1,18 @@
+---
+description: Language split for chat vs code in Atrium
+alwaysApply: true
+---
+
+# Atrium — Project Conventions
+
+## Communication
+
+- **Respond to the user in Polish** — explanations, summaries, questions, and status updates.
+- **Write all code in English** — identifiers, strings in code (except Polish UI copy), error messages, logs.
+- **Write all comments in English** — inline comments, JSDoc/TSDoc, TODO/FIXME notes.
+
+Do not mix languages inside source files. Polish is only for chat with the user and app UI labels.
+
+## Commits
+
+Commit **only when the user asks** (or runs `/commit`), unless an agreed plan authorizes bootstrap commits. Follow Ultron skill `commit`. Allowed types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`.
