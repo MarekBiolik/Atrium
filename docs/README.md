@@ -10,5 +10,6 @@ Reading order:
 6. [Roadmap](roadmap.md)
 7. [Open questions](open-questions.md)
 8. [Operator: IdP and hosting](runbooks/idp-and-hosting.md)
+9. [Visual style](specs/visual-style.md)
 
 Conventions live under [conventions/](conventions/). Domain terms: root [GLOSSARY.md](../GLOSSARY.md).
