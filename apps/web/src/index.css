@@ -125,3 +125,24 @@ h3,
 .pill-accent {
   background: color-mix(in srgb, var(--color-accent-secondary) 55%, var(--color-surface));
 }
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  background: transparent;
+}
+
+.error {
+  color: var(--color-danger);
+  margin: 0;
+}
+
+code {
+  font-size: 0.85em;
+}
