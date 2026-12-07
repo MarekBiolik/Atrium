@@ -148,40 +148,17 @@ code {
 }
 
 .home-with-room {
-  min-height: 100vh;
+  height: 100dvh;
+  min-height: 100dvh;
   width: 100%;
   display: flex;
   flex-direction: column;
-  background: var(--color-canvas);
+  overflow: hidden;
 }
 
-.shell-bar {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.45rem 1rem;
-  border-bottom: 1px solid var(--color-border);
-  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
-}
-
-.shell-bar h1 {
-  font-family: var(--font-display);
-  margin: 0;
-  font-size: 1rem;
-}
-
-.room-host {
+.home-with-room .budget-room {
   flex: 1 1 auto;
   min-height: 0;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.room-host .budget-room {
-  flex: 1 1 auto;
-  min-height: 100%;
+  height: 100%;
   width: 100%;
 }
