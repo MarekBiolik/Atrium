@@ -13,13 +13,15 @@ export function HomePanel({
 }) {
   return (
     <div className="home-with-room" data-testid="signed-in-home">
-      <header className="row-between shell-bar">
+      <header className="shell-bar">
         <h1>Atrium</h1>
         <button type="button" className="btn btn-ghost" onClick={onSignOut}>
           Wyloguj
         </button>
       </header>
-      <BudgetRoom userId={userId} supabase={supabase} />
+      <div className="room-host">
+        <BudgetRoom userId={userId} supabase={supabase} />
+      </div>
     </div>
   );
 }
