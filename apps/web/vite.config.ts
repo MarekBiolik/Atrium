@@ -7,6 +7,7 @@ export default defineConfig({
     dedupe: ['react', 'react-dom', '@supabase/supabase-js'],
   },
   optimizeDeps: {
-    exclude: ['@budget-manager/room'],
+    // Prebundle room + Recharts so lodash CJS interop works under Vite.
+    include: ['@budget-manager/room', 'recharts', 'xlsx'],
   },
 })
