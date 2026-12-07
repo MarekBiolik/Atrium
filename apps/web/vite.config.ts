@@ -8,6 +8,6 @@ export default defineConfig({
   },
   optimizeDeps: {
     // Prebundle room + Recharts so lodash CJS interop works under Vite.
-    include: ['@budget-manager/room', 'recharts', 'xlsx', 'lucide-react'],
+    include: ['@budget-manager/room', '@budget-manager/ui', 'recharts', 'xlsx', 'lucide-react'],
   },
 })
