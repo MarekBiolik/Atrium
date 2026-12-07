@@ -1,16 +1,26 @@
+import type { ReactNode } from 'react';
 import { useAuthSession } from '../hooks/useAuthSession';
-import { defaultWebOrigin, oauthRedirectTo } from '../lib/supabaseClient';
+import { defaultWebOrigin, getSupabase, oauthRedirectTo } from '../lib/supabaseClient';
 import { HomePanel } from './HomePanel';
 
 export function AuthPanel() {
   const { state, signInWithGoogle, signOut } = useAuthSession();
 
-  if (state.status === 'loading') {
-    return <p className="muted">Sprawdzanie sesji…</p>;
+  if (state.status === 'signed_in') {
+    return (
+      <HomePanel
+        userId={state.session.user.id}
+        supabase={getSupabase()!}
+        onSignOut={() => void signOut()}
+      />
+    );
   }
 
-  if (state.status === 'unconfigured') {
-    return (
+  let body: ReactNode;
+  if (state.status === 'loading') {
+    body = <p className="muted">Sprawdzanie sesji…</p>;
+  } else if (state.status === 'unconfigured') {
+    body = (
       <div className="card stack" data-testid="unconfigured-auth">
         <h1>Atrium</h1>
         <p className="muted">
@@ -19,10 +29,8 @@ export function AuthPanel() {
         </p>
       </div>
     );
-  }
-
-  if (state.status === 'error') {
-    return (
+  } else if (state.status === 'error') {
+    body = (
       <div className="card stack">
         <p className="error" role="alert">
           {state.message}
@@ -32,22 +40,20 @@ export function AuthPanel() {
         </button>
       </div>
     );
+  } else {
+    body = (
+      <div className="card stack" data-testid="signed-out-auth">
+        <h1>Atrium</h1>
+        <p className="muted">Jedno logowanie do późniejszych narzędzi domowych.</p>
+        <button type="button" className="btn btn-primary" onClick={() => void signInWithGoogle()}>
+          Zaloguj przez Google
+        </button>
+        <p className="muted">
+          Powrót OAuth: <code>{oauthRedirectTo() || defaultWebOrigin}</code>
+        </p>
+      </div>
+    );
   }
 
-  if (state.status === 'signed_in') {
-    return <HomePanel userId={state.session.user.id} onSignOut={() => void signOut()} />;
-  }
-
-  return (
-    <div className="card stack" data-testid="signed-out-auth">
-      <h1>Atrium</h1>
-      <p className="muted">Jedno logowanie do późniejszych narzędzi domowych.</p>
-      <button type="button" className="btn btn-primary" onClick={() => void signInWithGoogle()}>
-        Zaloguj przez Google
-      </button>
-      <p className="muted">
-        Powrót OAuth: <code>{oauthRedirectTo() || defaultWebOrigin}</code>
-      </p>
-    </div>
-  );
+  return <main className="app-shell">{body}</main>;
 }
