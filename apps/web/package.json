@@ -11,7 +11,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@budget-manager/room": "github:MarekBiolik/BudgetManager#e7459290e48a16ff6d1cda0c3fc2597df20c0416",
+    "@budget-manager/room": "github:MarekBiolik/BudgetManager#5e2417de6908bdeefb07e1f197f16adb6575f21b",
     "@fontsource/inter": "^5.2.8",
     "@fontsource/manrope": "^5.2.8",
     "@supabase/supabase-js": "^2.120.0",
